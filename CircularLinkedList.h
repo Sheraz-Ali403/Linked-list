@@ -5,6 +5,7 @@ template <typename T>
 struct Node {
     T data;
     Node<T> *next = nullptr;
+    Node(T data) : data(data), next(nullptr) {}
 };
 
 template <typename T>
@@ -28,13 +29,14 @@ public:
     ~CircularLinkedList() { deleteAll() }
 
     void pushBack(T data){
-        Node<T> *newNode = new Node<T>;
+        Node<T> *newNode = new Node<T>(data);
         newNode->data = data;
         newNode->next = nullptr;
+
         if(!head) {
-            newNode = head = tail;
+            head = tail = newNode;
             head->next = head;
-            tail->next = head;
+            //tail->next = head;
         }else {
             tail->next= newNode;
             tail = newNode;
@@ -42,13 +44,15 @@ public:
         }
     }
     void pushFront(T data){
-        Node<T> *newNode = new Node<T>;
+        Node<T> *newNode = new Node<T>(data);
         newNode->data = data;
         newNode->next = nullptr;
+
         if(!head) {
-            newNode = head = tail;
+            head = tail = newNode;
             head->next = head;
-            tail->next = head;
+            //tail->next = head;
+
         } else {
             newNode->next = head;
             head = newNode;
@@ -68,7 +72,8 @@ public:
             return;
         }
         if(!head) throw std::out_of_range("Cannot insert into an empty list at a non-zero position");
-        Node<T> *newNode = new Node<T>;
+
+        Node<T> *newNode = new Node<T>(data);
         newNode->data = data;
         newNode->next = nullptr;
 

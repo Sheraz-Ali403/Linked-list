@@ -6,6 +6,7 @@ struct Node {
     T data;
     Node<T> *pre = nullptr;
     Node<T> *next = nullptr;
+    Node(T data) : data(data), pre(nullptr), next(nullptr) {}
 };
 
 template <typename T>
@@ -28,26 +29,28 @@ public:
     
     void displayForward() const {
         Node<T>* temp = head;
-        while (temp != nullptr) {
+        while (temp != tail) {
             cout << "Data: " << temp->data << endl;
             temp = temp->next;
         }
     }
     void displayBackward() const {
         Node<T>* temp = tail;
-        while (temp != nullptr) {
+        while (temp != head) {
             cout << "Data: " << temp->data << endl;
             temp = temp->pre;
         }
     }
     
     void pushBack(T data){
-        Node<T> *newNode = new Node<T>;
+        Node<T> *newNode = new Node<T>(data);
+        /*
         newNode->data = data;
         newNode->next = nullptr;
         newNode->pre = nullptr;
+        */
         if(!head) {
-            newNode = head = tail;
+            head = tail = newNode;
             head->pre = nullptr;
             tail->next = nullptr;
         }else {
@@ -57,12 +60,16 @@ public:
         }
     }
     void pushFront(T data){
-        Node<T> *newNode = new Node<T>;
+        Node<T> *newNode = new Node<T>(data);
+
+        /*
         newNode->data = data;
         newNode->next = nullptr;
         newNode->pre = nullptr;
+        */
+
         if(!head) {
-            newNode = head = tail;
+            head = tail = newNode;
             head->pre = nullptr;
             tail->next = nullptr;
         } else {
@@ -73,6 +80,7 @@ public:
     }
     void pushAt(T data, int pos){
         if(pos<0 || pos>size()) {
+            throw std::out_of_range("Invalid Position");
             cout << "Invalid Position\n";
         }
         if(pos==0){
@@ -84,7 +92,8 @@ public:
             return;
         }
         if(!head) throw std::out_of_range("Cannot insert into an empty list at a non-zero position");
-        Node<T> *newNode = new Node<T>;
+
+        Node<T> *newNode = new Node<T>(data);
         newNode->data = data;
         newNode->next = nullptr;
         newNode->pre = nullptr;
@@ -155,13 +164,14 @@ public:
         }
         Node<T> *temp = head;
         Node<T> *pre = nullptr;
+
         while(temp!=nullptr){
             pre=temp->pre;
             temp->pre = temp->next;
             temp->next = pre;
             temp=temp->pre;
         }
-        head= pre->pre;
+        head = pre->pre;
     }
 
     // display 
