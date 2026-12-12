@@ -6,23 +6,15 @@ A from-scratch C++ implementation of common linked-list data structures, explori
 ```text
 LinkedLists/
 │
-├── README.md
-├── AGENTS.md
-├── TODO.md
+├── SinglyLinkedList.h
 │
-├── Singly/
-│   ├── SinglyLinkedList.h
-│   └── main.cpp
 │
-├── Doubly/
-│   ├── DoublyLinkedList.h
-│   └── main.cpp
+├── DoublyLinkedList.h
+│   
 │
-├── circular-singly/
-│   ├── CircularSinglyLinkedList.h
-│   └── main.cpp
+├── CircularSinglyLinkedList.h
+│   
 │
-└── circular-doubly/
-    ├── CircularDoublyLinkedList.h
-    └── main.cpp
+├── CircularDoublyLinkedList.h
+    
 ```

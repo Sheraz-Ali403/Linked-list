@@ -13,7 +13,7 @@ class SinglyLinkedList {
 
     void deleteAll() noexcept {
         while (head != nullptr) {
-            CorrectedNode<T>* temp = head;
+            SinglyLinkedList<T>* node = head;
             head = head->next;
             delete node;
         }
@@ -24,18 +24,18 @@ public:
     
     // add at end
     void pushBack(T data){
+        if(!head)  pushFront(data);
+
         Node<T> *newNode =  new Node;
         newNode->data = data;
         newNode->next = nullptr;
 
-        if(!head)  head = newNode;
-        else {
-            Node<T> *temp = head;
-            while(temp->next!=nullptr){
-                temp = temp->next;
-            }
-            temp->next = newNode;
+        Node<T> *temp = head;
+        while(temp->next!=nullptr){
+            temp = temp->next;
         }
+        temp->next = newNode;
+        
     }
 
     // add at front/begin
@@ -44,6 +44,7 @@ public:
         newNode->data = data;
         newNode->next = head;
         head = newNode;
+        return;
     }
 
     // rm last one
@@ -58,8 +59,8 @@ public:
             head = nullptr;
             return;
         }
-        Node<T> *temp, pre;
-        temp=head;
+        Node<T>* temp = head, pre;
+        //temp=head;
         while(temp->next!=nullptr){
             pre = temp;
             temp = temp->next;
